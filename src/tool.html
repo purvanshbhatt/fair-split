@@ -1,0 +1,83 @@
+<section class="hero">
+<div class="wrap">
+  <h1>{{H1}}</h1>
+  <p class="lede">{{LEDE}}</p>
+  <div class="seg tabs" role="group" aria-label="Tool">
+    <button type="button" data-tab="split">Split expenses</button>
+    <button type="button" data-tab="rent">Fair rent</button>
+  </div>
+
+  <div id="import-card" class="card import" hidden aria-live="polite"></div>
+
+  <div data-pane="split">
+    <div class="row groupbar">
+      <label class="f">Group<select class="in" id="g-select"></select></label>
+      <label class="f grow">Name<input class="in" id="g-name" maxlength="60"></label>
+      <label class="f">Currency<select class="in" id="g-cur"></select></label>
+      <button class="btn" id="g-new" type="button">New group</button>
+      <button class="btn pri" id="g-share" type="button">Share link</button>
+    </div>
+    <div id="share-out" class="share" hidden></div>
+
+    <div class="fs">
+      <div class="col">
+        <div class="card">
+          <h2>People</h2>
+          <ul class="chips" id="people"></ul>
+          <form class="row add-person" id="p-form"><input class="in" id="p-name" maxlength="40" placeholder="Add a name" aria-label="Name of person to add"><button class="btn" type="submit">Add</button></form>
+        </div>
+        <form class="card" id="e-form" autocomplete="off">
+          <h2 id="e-title">Add an expense</h2>
+          <div class="grid2">
+            <label class="f">What for<input class="in" id="e-desc" maxlength="80" placeholder="Dinner, taxi, groceries" required></label>
+            <label class="f">Amount<input class="in" id="e-amt" inputmode="decimal" placeholder="0.00" required></label>
+            <label class="f">Paid by<select class="in" id="e-payer"></select></label>
+            <label class="f">Date<input class="in" id="e-date" type="date"></label>
+          </div>
+          <div class="seg split-type" role="group" aria-label="How to split">
+            <button type="button" data-split="equal">Equally</button><button type="button" data-split="shares">By shares</button><button type="button" data-split="exact">Exact amounts</button>
+          </div>
+          <div id="e-who" class="who"></div>
+          <p id="e-err" class="warn" hidden></p>
+          <div class="row"><button class="btn pri" type="submit" id="e-save">Add expense</button><button class="btn" type="button" id="e-cancel" hidden>Cancel edit</button></div>
+        </form>
+      </div>
+      <div class="card board" aria-live="polite">
+        <div class="spent"><span>Total spent</span><strong id="total">$0</strong></div>
+        <h2>Who's up and who's down</h2>
+        <ul class="bars" id="bars"></ul>
+        <h2>Fewest payments to settle up</h2>
+        <ol class="plan" id="plan"></ol>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row list-head"><h2>Expenses</h2><span class="note" id="ex-note"></span></div>
+      <table class="t stack" id="list"></table>
+      <p class="note">Saved in this browser only. Share link puts the whole group inside the link itself; nothing is stored on a server.</p>
+    </div>
+  </div>
+
+  <div data-pane="rent" hidden>
+    <div class="fs">
+      <div class="card">
+        <h2>Your place</h2>
+        <div class="grid2">
+          <label class="f">Total monthly rent<input class="in" id="r-rent" inputmode="decimal" value="3000"></label>
+          <label class="f">Currency<select class="in" id="r-cur"></select></label>
+        </div>
+        <label class="f range">Share of rent for shared space (kitchen, living room): <b id="r-pct-out">40%</b>
+          <input type="range" id="r-pct" min="0" max="100" step="5" value="40"></label>
+        <p class="note">The shared part is split equally. The rest is split by bedroom size, plus any extra you give a room for a private bathroom, balcony or better light.</p>
+        <table class="t rooms"><thead><tr><th>Bedroom</th><th>Size (sq ft or m²)</th><th>Extra %</th><th></th></tr></thead><tbody id="rooms"></tbody></table>
+        <button class="btn" id="r-add" type="button">Add a bedroom</button>
+      </div>
+      <div class="card board">
+        <h2>Each person pays</h2>
+        <ul class="bars rent" id="r-out" aria-live="polite"></ul>
+        <p id="r-err" class="warn" hidden></p>
+        <button class="btn pri" id="r-copy" type="button">Copy the split to send</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>

@@ -1,0 +1,58 @@
+/* Fair Split. IDEA: a balance board, everyone's bar pulling left (owes) or right (gets back) from a zero line.
+   Rounded Nunito, raspberry for action, ink-navy text on a cool lilac-grey page. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f5fa,#121119);--panel:light-dark(#fff,#1b1a25);--ink:light-dark(#1f1d2b,#ebe9f4);--mute:light-dark(#5b5870,#a4a1b8);
+  --line:light-dark(#dedbea,#2d2b3b);--acc:#c2255c;--acc-ink:#fff;--bad:#c2255c;--good:#2b8a3e;--pos:#2b8a3e;--neg:#e8590c;
+  --foot-bg:#1f1d2b;--foot-ink:#ebe9f4}
+body{font-weight:500}
+.hero{padding-block:clamp(24px,4vw,48px)}
+.hero h1{font-size:clamp(32px,4.6vw,54px);max-width:18ch}
+.hero .lede{margin:12px 0 22px}
+.tabs{margin-bottom:18px}
+.tabs button{font-size:16px;padding-inline:16px}
+.import{margin-bottom:16px;border-left:5px solid var(--acc)}
+.import p{margin:0 0 10px}
+.groupbar{align-items:end;margin-bottom:14px}
+.groupbar .f{min-width:9em}.groupbar .grow{flex:1 1 220px}
+.share{margin-bottom:14px;display:grid;gap:8px;padding:14px;border-radius:14px;background:var(--panel);border:1px dashed var(--acc)}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start;margin-bottom:18px}
+@media(max-width:900px){.fs{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:18px}
+.chips{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.chips li.empty{padding:6px 12px;font-weight:500}
+.chips button{width:32px;height:32px;border:0;border-radius:50%;background:transparent;cursor:pointer;font-size:18px;color:var(--mute)}
+.chips button:hover{background:var(--line);color:var(--ink)}
+.add-person .in{flex:1 1 180px}
+#e-form{display:grid;gap:12px}
+#e-form h2{margin:0}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.pick{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-weight:650;min-height:44px}
+.pick input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.pick.num-in .in{width:6.5em;min-height:36px;padding:5px 8px}
+.board{border-top:8px solid var(--acc)}
+.spent{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:2px dashed var(--line)}
+.spent span{color:var(--mute)}.spent strong{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.02em}
+.bars{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:6.5em minmax(0,1fr) 10.5em;gap:10px;align-items:center}
+.bars .who-n{font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:99px;background:var(--bg)}
+.bars:not(.rent) .track::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--line)}
+.track i{position:absolute;top:0;bottom:0;border-radius:99px}
+.track i.pos{background:var(--pos)}.track i.neg{background:var(--neg)}
+.amt{font-weight:700;font-size:15px}.amt.pos{color:var(--pos)}.amt.neg{color:var(--neg)}
+.bars.rent li{grid-template-columns:8em minmax(0,1fr) 7em}
+@media(max-width:520px){.bars li,.bars.rent li{grid-template-columns:minmax(0,1fr) auto}.bars .track{grid-column:1 / -1;grid-row:2}}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plan li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.plan li.empty{display:block}
+.list-head{justify-content:space-between;margin-bottom:6px}.list-head h2{margin:0}
+tr.pay td{color:var(--mute)}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:600px){#list.stack tr{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}}
+.range{margin:16px 0 4px}
+.range input{width:100%;accent-color:var(--acc);min-height:32px}
+.rooms{margin:10px 0 12px}
+.rooms .in{min-height:40px;padding:6px 8px}
+.rooms td:nth-child(2),.rooms td:nth-child(3){width:7.5em}
+@media(max-width:900px){.fs .board{order:-1}}
