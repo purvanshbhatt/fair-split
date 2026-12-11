@@ -37,8 +37,46 @@ const RENT_FAQ = [
   ['What percentage should shared space be?', 'Many households use 30 to 50%. A bigger share for common space makes the split more equal; a smaller one makes room size count for more.'],
   ['Does the total always match the rent?', 'Yes. Amounts are counted in whole cents and always add up to the exact rent.'],
 ];
+// Page-specific answers, so each landing page answers its own search on its own (and isn't a near-copy of the home page).
+const ANSWERS = {
+  'splitwise-alternative': `<section class="sec"><div class="wrap"><div class="prose">
+  <h2>Why are people leaving Splitwise?</h2>
+  <p>Splitwise's free plan now limits how many new expenses you can add each day, and adds ads and a short wait before each entry. Users report limits of three to five expenses a day. A weekend trip can hit that by lunchtime, so the expenses either wait until tomorrow or someone pays for Pro.</p>
+  <h2>How do I move my group from Splitwise to Fair Split?</h2>
+  <ol>
+    <li>In Splitwise, settle what you can, then note each person's open balance.</li>
+    <li>Here, add the same people and enter each open balance as one expense (for example "Carried over from Splitwise").</li>
+    <li>Send the share link to the group. From now on, log new costs here with no daily cap.</li>
+  </ol>
+  <p>What you give up: Fair Split has no bank or Venmo payments, and each person keeps their own copy of the group rather than one shared account. Whoever keeps the books sends a fresh link when things change.</p>
+</div></div></section>`,
+  'trip-expense-splitter': `<section class="sec"><div class="wrap"><div class="prose">
+  <h2>How do you split trip expenses fairly?</h2>
+  <p>Log each cost with who paid it, split each one among the people it was for, and settle once at the end with the fewest payments. Splitting cost by cost is fairer than dividing the total by headcount, because the person who skipped the boat trip doesn't pay for it.</p>
+  <h2>Worked example: four friends, three costs</h2>
+  <table class="compare"><thead><tr><th>Cost</th><th>Paid by</th><th>Split</th></tr></thead><tbody>
+    <tr><td>Apartment, $900</td><td>Ana</td><td>All four</td></tr>
+    <tr><td>Dinner, $240</td><td>Ben</td><td>All four</td></tr>
+    <tr><td>Taxis, $60</td><td>Cara</td><td>All four</td></tr>
+  </tbody></table>
+  <p>The trip cost $1,200, so each person's share is $300. Ana paid $900 and is owed $600. Fair Split settles it in three payments: Dev pays Ana $300, Cara pays Ana $240, and Ben pays Ana $60. Nobody pays twice and nobody chases anyone else.</p>
+</div></div></section>`,
+  'rent-split-calculator': `<section class="sec"><div class="wrap"><div class="prose">
+  <h2>How do you split rent fairly by room size?</h2>
+  <p>Split the rent in two parts. One part pays for shared space (kitchen, living room, hallway) and is divided equally. The rest is divided by bedroom size, with an optional extra for a room with a private bathroom or balcony. Everyone pays the same for what they share and more for what only they use.</p>
+  <h2>Worked example: $3,000 rent, three bedrooms</h2>
+  <p>Shared space set to 40% of the rent. Room A is 180 sq ft with a private bathroom (+10%), room B is 140 sq ft and room C is 110 sq ft.</p>
+  <table class="compare"><thead><tr><th>Room</th><th>Pays per month</th><th>Equal split would be</th></tr></thead><tbody>
+    <tr><td>A: 180 sq ft, private bathroom</td><td>$1,195.54</td><td>$1,000.00</td></tr>
+    <tr><td>B: 140 sq ft</td><td>$962.50</td><td>$1,000.00</td></tr>
+    <tr><td>C: 110 sq ft</td><td>$841.96</td><td>$1,000.00</td></tr>
+  </tbody></table>
+  <p>The three amounts add up to exactly $3,000.00. Raise the shared-space percentage and the split moves closer to equal; lower it and room size counts for more.</p>
+</div></div></section>`,
+};
+
 const page = (slug, nav, preset, title, desc, h1, lede, faq = FAQ) => ({ slug, nav, preset, title, desc, faq,
-  body: TOOL.replace('{{H1}}', h1).replace('{{LEDE}}', lede) + MORE });
+  body: TOOL.replace('{{H1}}', h1).replace('{{LEDE}}', lede) + (ANSWERS[slug] || '') + MORE });
 
 build({
   root: __dirname, name: 'Fair Split', slug: 'fair-split', themeColor: '#c2255c', category: 'FinanceApplication',
